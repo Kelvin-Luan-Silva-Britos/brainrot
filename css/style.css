@@ -1,0 +1,842 @@
+
+/* =========================================
+   BRAINROT LAB
+   FOLHA DE ESTILOS PRINCIPAL
+========================================= */
+
+
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F7F3E8;
+    color: #202020;
+    font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.etiqueta {
+    font-family: 'Space Mono', monospace;
+}
+
+
+/* =========================================
+   2. CABEÇALHO
+========================================= */
+
+.cabecalho {
+    min-height: 95px;
+    padding: 0 4%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background-color: #F7F3E8;
+    border-bottom: 3px solid #202020;
+}
+
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 190px;
+    height: 85px;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   3. NAVEGAÇÃO
+========================================= */
+
+.navegacao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.item-nav {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 10px 13px;
+
+    color: #202020;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+/* ÍCONES */
+
+.item-nav svg {
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* PÁGINA ATIVA */
+
+.item-nav.ativo {
+    background-color: #C7F464;
+}
+
+/* HOVER */
+
+.item-nav:not(.ativo):hover {
+    background-color: #E9E5D9;
+}
+
+
+/* =========================================
+   4. AÇÕES DO CABEÇALHO
+========================================= */
+
+.acoes-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+
+/* BARRA DE PESQUISA */
+
+.barra-pesquisa {
+    width: 300px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+
+    border: 2px solid #D5D0C5;
+    border-radius: 30px;
+    overflow: hidden;
+
+    background-color: transparent;
+}
+
+.barra-pesquisa input {
+    width: 100%;
+    height: 100%;
+    padding: 0 15px;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+}
+
+.barra-pesquisa input::placeholder {
+    color: #777777;
+}
+
+.barra-pesquisa button {
+    width: 45px;
+    height: 100%;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.barra-pesquisa svg {
+    width: 21px;
+    height: 21px;
+
+    fill: none;
+    stroke: #202020;
+    stroke-width: 2;
+}
+
+
+/* ÍCONES DE FAVORITOS E CARRINHO */
+
+.icone-cabecalho {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #202020;
+    text-decoration: none;
+}
+
+.icone-cabecalho svg {
+    width: 30px;
+    height: 30px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: transform 0.2s ease;
+}
+
+.icone-cabecalho:hover svg {
+    transform: scale(1.1);
+}
+
+
+/* CONTADOR DO CARRINHO */
+
+.contador-carrinho {
+    position: absolute;
+    top: -9px;
+    right: -10px;
+
+    width: 22px;
+    height: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FF5B35;
+    border-radius: 50%;
+
+    color: #202020;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   5. BANNER PRINCIPAL
+========================================= */
+
+.banner-principal {
+    width: 100%;
+}
+
+.banner-principal img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* =========================================
+   6. CATEGORIAS
+========================================= */
+
+.categorias {
+    width: 100%;
+    padding: 14px 2%;
+
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+
+    background-color: #F7F3E8;
+}
+
+/* BOTÕES */
+
+.categoria {
+    min-width: 0;
+    min-height: 125px;
+    padding: 8px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background-color: #F2E8D6;
+    border: 2px solid #EAE0CE;
+    border-radius: 15px;
+
+    color: #202020;
+    text-decoration: none;
+
+    transition: transform 0.2s ease,
+                background-color 0.2s ease;
+}
+
+/* INTERAÇÃO */
+
+.categoria:hover {
+    background-color: #FFF1D9;
+    transform: translateY(-3px);
+}
+
+/* IMAGENS */
+
+.categoria-imagem {
+    width: 125px;
+    height: 110px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: visible;
+}
+
+.categoria-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.1);
+}
+
+/* TEXTOS */
+
+.categoria h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+
+
+/* =========================================
+   PRODUTOS POPULARES
+========================================= */
+
+.produtos-populares {
+    padding: 30px 5%;
+}
+
+
+/* TÍTULO DA SEÇÃO */
+
+.titulo-secao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.titulo-populares {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.titulo-populares h2 {
+    font-family: 'Knewave', sans-serif;
+    font-size: 35px;
+    color: #202020;
+}
+
+.icone-coroa {
+    width: 55px;
+    height: 55px;
+}
+
+.ver-todos {
+    color: #202020;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   GRADE DOS PRODUTOS
+========================================= */
+
+.grade-produtos {
+    display: grid;
+
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+
+/* =========================================
+   CARD DO PRODUTO
+========================================= */
+
+.card-produto {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #F7F3E8;
+
+    border: 2px solid #D8D0C0;
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    transition: transform 0.2s ease;
+}
+
+.card-produto:hover {
+    transform: translateY(-5px);
+}
+
+
+/* =========================================
+   ÁREA DA IMAGEM
+========================================= */
+
+.produto-visual {
+    width: 100%;
+    height: 185px;
+    overflow: hidden;
+}
+
+.produto-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+/* CORAÇÃO POR CIMA DA IMAGEM */
+
+.produto-visual .favorito {
+    position: absolute;
+    z-index: 2;
+
+    top: 10px;
+    right: 10px;
+}
+
+
+/* =========================================
+   BOTÃO DE FAVORITO
+========================================= */
+
+.favorito {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: rgba(255, 255, 255, 0.85);
+
+    color: #202020;
+    font-size: 27px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   INFORMAÇÕES DO PRODUTO
+========================================= */
+
+.produto-info {
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+/* NOME */
+
+.produto-info h3 {
+    font-family: 'Inter', sans-serif;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    color: #202020;
+}
+
+
+/* =========================================
+   PREÇO E BOTÃO
+========================================= */
+
+.produto-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+}
+
+.produto-rodape p {
+    font-family: 'Inter', sans-serif;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.produto-rodape strong {
+    color: #D93620;
+}
+
+
+/* BOTÃO EM BREVE */
+
+.produto-rodape button {
+    padding: 10px 12px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #202020;
+    color: #FFFFFF;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+/* TABLETS */
+
+@media (max-width: 1100px) {
+
+    .grade-produtos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* CELULARES */
+
+@media (max-width: 650px) {
+
+    .grade-produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .produto-visual {
+        height: 150px;
+    }
+
+    .titulo-populares h2 {
+        font-size: 24px;
+    }
+
+    .produto-info {
+        padding: 9px;
+    }
+
+    .produto-rodape {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* =========================================
+   8. RESPONSIVIDADE
+========================================= */
+
+/* TELAS MÉDIAS */
+
+@media (max-width: 1200px) {
+
+    .cabecalho {
+        gap: 15px;
+        padding: 0 3%;
+    }
+
+    .logo img {
+        width: 145px;
+    }
+
+    .navegacao {
+        gap: 5px;
+    }
+
+    .item-nav {
+        padding: 9px;
+        font-size: 13px;
+    }
+
+    .barra-pesquisa {
+        width: 200px;
+    }
+
+    .acoes-cabecalho {
+        gap: 15px;
+    }
+
+    .categorias {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grade-produtos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* TABLETS */
+
+@media (max-width: 800px) {
+
+    .cabecalho {
+        min-height: 100px;
+        padding: 12px 4%;
+        flex-wrap: wrap;
+    }
+
+    .logo img {
+        width: 120px;
+        height: 65px;
+    }
+
+    .navegacao {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .acoes-cabecalho {
+        margin-left: auto;
+    }
+
+    .barra-pesquisa {
+        width: 180px;
+    }
+
+    .banner-principal {
+        height: 300px;
+    }
+
+    .categorias {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .cabecalho {
+        gap: 12px;
+    }
+
+    .logo img {
+        width: 100px;
+        height: 60px;
+    }
+
+    .acoes-cabecalho {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .barra-pesquisa {
+        flex: 1;
+    }
+
+    .navegacao {
+        gap: 5px;
+    }
+
+    .item-nav {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .banner-principal {
+        height: 230px;
+    }
+
+    .categorias {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 10px 3%;
+    }
+
+    .categoria {
+        min-height: 85px;
+        padding: 5px;
+        gap: 5px;
+    }
+
+    .categoria-imagem {
+        width: 70px;
+        height: 70px;
+    }
+
+    .categoria h3 {
+        font-size: 12px;
+    }
+
+    .produtos-populares {
+        padding: 20px 4%;
+    }
+
+    .titulo-secao h2 {
+        font-size: 23px;
+    }
+
+    .grade-produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .produto-visual {
+        height: 145px;
+    }
+
+    .produto-info {
+        padding: 9px;
+    }
+}
+
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 380px) {
+
+    .categoria-imagem {
+        width: 55px;
+        height: 60px;
+    }
+
+    .categoria h3 {
+        font-size: 11px;
+    }
+
+    .item-nav {
+        font-size: 11px;
+        gap: 4px;
+    }
+}
+
+
+/* BOTÃO DO BANNER */
+
+.banner-principal {
+    position: relative;
+}
+
+.botao-banner {
+    position: absolute;
+    left: 7%;
+    bottom: 8%;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 22px;
+
+    background-color: #FF5B35;
+    border: 2px solid #202020;
+    border-radius: 12px;
+
+    color: #202020;
+    text-decoration: none;
+
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+
+    box-shadow: 3px 3px 0 #202020;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.botao-banner svg {
+    width: 21px;
+    height: 21px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.botao-banner span {
+    font-size: 23px;
+    line-height: 1;
+}
+
+.botao-banner:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #202020;
+}
+
+@media (max-width: 600px) {
+    .botao-banner {
+        left: 4%;
+        bottom: 5%;
+        padding: 8px 12px;
+        font-size: 11px;
+        gap: 6px;
+    }
+
+    .botao-banner svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+
+
+/* =========================================
+   FIM DO CSS
+========================================= */
