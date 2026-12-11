@@ -1,0 +1,698 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Catálogo | Brainrot Lab</title>
+
+    <link rel="icon" type="image/png" href="../assets/images/jkl (1).png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Knewave&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/catalogo.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO ORIGINAL -->
+    <header class="cabecalho">
+
+        <a href="../index.html" class="logo">
+            <img src="../assets/images/jkl (1).png" alt="Brainrot Lab">
+        </a>
+
+        <nav class="navegacao" aria-label="Navegação principal">
+
+            <a href="../index.html" class="item-nav">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 10.5 12 3l9 7.5"/>
+                    <path d="M5 9.5V21h14V9.5"/>
+                    <path d="M9 21v-7h6v7"/>
+                </svg>
+                Início
+            </a>
+
+            <a href="catalogo.html" class="item-nav ativo" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                Catálogo
+            </a>
+
+            <a href="../index.html#sobre" class="item-nav">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 11v5"/>
+                    <path d="M12 8h.01"/>
+                </svg>
+                Sobre
+            </a>
+
+            <a href="#contato" class="item-nav">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="m3 7 9 6 9-6"/>
+                </svg>
+                Contato
+            </a>
+
+        </nav>
+
+        <div class="acoes-cabecalho">
+
+            <form class="barra-pesquisa" id="pesquisa-cabecalho" role="search">
+                <input type="search" placeholder="Buscar brainrots..." aria-label="Buscar brainrots">
+
+                <button type="submit" aria-label="Pesquisar">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m16 16 5 5"/>
+                    </svg>
+                </button>
+            </form>
+
+            <a href="favoritos.html" class="icone-cabecalho" aria-label="Favoritos">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                </svg>
+            </a>
+
+            <a href="carrinho.html" class="icone-cabecalho carrinho" aria-label="Carrinho">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/>
+                    <circle cx="10" cy="21" r="1"/>
+                    <circle cx="18" cy="21" r="1"/>
+                </svg>
+                <span class="contador-carrinho">0</span>
+            </a>
+
+        </div>
+    </header>
+
+
+    <main class="pagina-catalogo">
+
+        <!-- APRESENTAÇÃO DO CATÁLOGO -->
+        <section class="catalogo-intro">
+
+            <div class="catalogo-titulo">
+
+                <h1>CATÁLOGO BRAINROT</h1>
+                <p>
+                    Explore nossas criaturas, conheça os experimentos
+                    e encontre seu próximo Brainrot favorito.
+                </p>
+            </div>
+
+            <div class="catalogo-contagem">
+                <span id="total-produtos">20</span>
+                <span>experimentos<br>catalogados</span>
+            </div>
+
+        </section>
+
+
+        <!-- CONTROLES DO CATÁLOGO -->
+        <section class="catalogo-controles" aria-label="Pesquisa e filtros">
+
+            <div class="catalogo-filtros">
+
+                <label class="filtro-campo">
+                    <span>Categoria</span>
+                    <select id="filtro-categoria">
+                        <option value="todos">Todas as categorias</option>
+                        <option value="criaturas">Criaturas absurdas</option>
+                        <option value="comidas">Comidas vivas</option>
+                        <option value="experimentos">Experimentos insanos</option>
+                        <option value="anomalias">Anomalias</option>
+                        <option value="iconicos">Personagens icônicos</option>
+                    </select>
+                </label>
+
+                <label class="filtro-campo">
+                    <span>Ordenar por</span>
+                    <select id="ordenar-produtos">
+                        <option value="padrao">Ordem padrão</option>
+                        <option value="menor-preco">Menor preço</option>
+                        <option value="maior-preco">Maior preço</option>
+                        <option value="nome">Nome: A–Z</option>
+                    </select>
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTADOS -->
+        <div class="catalogo-resultados">
+            <p>Mostrando <strong id="quantidade-resultados">20</strong> produtos</p>
+            <span>O laboratório está em atividade.</span>
+        </div>
+
+
+        <!-- GRADE DE PRODUTOS -->
+        <section class="grade-produtos catalogo-grade" id="grade-catalogo" aria-label="Produtos do catálogo">
+
+            <!-- PRODUTO 1 -->
+            <article class="card-produto" data-nome="Karkerkarkurkur" data-categoria="criaturas" data-preco="49.90">
+                <div class="produto-visual">
+                    <span class="selo-ranking">#1 MAIS VENDIDO</span>
+                    <img src="../assets/images/personagens/karkerkar.png" alt="Karkerkarkurkur">
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Karkerkarkurkur" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Karkerkarkurkur</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>49,90</strong></p>
+                        <button class="botao-adicionar" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+                            Adicionar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 2 -->
+            <article class="card-produto" data-nome="Tung Tung Tung Sahur" data-categoria="iconicos" data-preco="39.90">
+                <div class="produto-visual">
+                    <span class="selo-ranking">#2 MAIS VENDIDO</span>
+                    <img src="../assets/images/personagens/tung tung.png" alt="Tung Tung Tung Sahur">
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Tung Tung Tung Sahur" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Tung Tung Tung Sahur</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>39,90</strong></p>
+                        <button class="botao-adicionar" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+                            Adicionar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 3 -->
+            <article class="card-produto" data-nome="Ballerina Cappuccina" data-categoria="comidas" data-preco="44.90">
+                <div class="produto-visual">
+                    <span class="selo-ranking">#3 MAIS VENDIDO</span>
+                    <img src="../assets/images/personagens/bailerrina.png" alt="Ballerina Cappuccina">
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Ballerina Cappuccina" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Ballerina Cappuccina</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>44,90</strong></p>
+                        <button class="botao-adicionar" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+                            Adicionar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 4 -->
+            <article class="card-produto" data-nome="La Vacca Saturno" data-categoria="criaturas" data-preco="59.90">
+                <div class="produto-visual">
+                    <span class="selo-ranking">#4 MAIS VENDIDO</span>
+                    <img src="../assets/images/personagens/la vaca.png" alt="La Vacca Saturno">
+                    <button class="favorite-btn" type="button" aria-label="Favoritar La Vacca Saturno" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>La Vacca Saturno</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>59,90</strong></p>
+                        <button class="botao-adicionar" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+                            Adicionar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 5 -->
+            <article class="card-produto" data-nome="Brr Brr Patapim" data-categoria="criaturas" data-preco="34.90">
+                <div class="produto-visual">
+                    <span class="selo-ranking">#5 MAIS VENDIDO</span>
+                    <img src="../assets/images/personagens/brr brr.png" alt="Brr Brr Patapim">
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Brr Brr Patapim" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Brr Brr Patapim</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>34,90</strong></p>
+                        <button class="botao-adicionar" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+                            Adicionar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 6 -->
+            <article class="card-produto" data-nome="Tralalero Tralala" data-categoria="iconicos" data-preco="37.90">
+                <div class="produto-visual">
+                    <span class="selo-ranking">#6 MAIS VENDIDO</span>
+                    <img src="../assets/images/personagens/tubaronnnnn.png" alt="Tralalero Tralala">
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Tralalero Tralala" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Tralalero Tralala</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>37,90</strong></p>
+                        <button class="botao-adicionar" type="button">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg>
+                            Adicionar
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 7 -->
+            <article class="card-produto" data-nome="Zibra Zubru" data-categoria="criaturas" data-preco="42.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 07</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Zibra Zubru" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Zibra Zubru</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>42,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 8 -->
+            <article class="card-produto" data-nome="Cappuccino Assassino" data-categoria="comidas" data-preco="36.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 08</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Cappuccino Assassino" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Cappuccino Assassino</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>36,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 9 -->
+            <article class="card-produto" data-nome="Macaco Cósmico" data-categoria="experimentos" data-preco="54.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 09</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Macaco Cósmico" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Macaco Cósmico</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>54,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 10 -->
+            <article class="card-produto" data-nome="Crocodilo Bombardino" data-categoria="criaturas" data-preco="47.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 10</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Crocodilo Bombardino" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Crocodilo Bombardino</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>47,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 11 -->
+            <article class="card-produto" data-nome="Pinguino Gelatino" data-categoria="comidas" data-preco="32.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 11</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Pinguino Gelatino" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Pinguino Gelatino</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>32,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 12 -->
+            <article class="card-produto" data-nome="Espresso Signore" data-categoria="comidas" data-preco="45.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 12</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Espresso Signore" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Espresso Signore</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>45,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 13 -->
+            <article class="card-produto" data-nome="Gato Magnético" data-categoria="anomalias" data-preco="39.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 13</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Gato Magnético" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Gato Magnético</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>39,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 14 -->
+            <article class="card-produto" data-nome="Frutilla Fantasma" data-categoria="anomalias" data-preco="29.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 14</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Frutilla Fantasma" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Frutilla Fantasma</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>29,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 15 -->
+            <article class="card-produto" data-nome="Polvo Turbo" data-categoria="experimentos" data-preco="52.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 15</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Polvo Turbo" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Polvo Turbo</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>52,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 16 -->
+            <article class="card-produto" data-nome="Rinoceronte Pixelado" data-categoria="experimentos" data-preco="48.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 16</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Rinoceronte Pixelado" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Rinoceronte Pixelado</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>48,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 17 -->
+            <article class="card-produto" data-nome="Jacaré Neon" data-categoria="anomalias" data-preco="41.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 17</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Jacaré Neon" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Jacaré Neon</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>41,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 18 -->
+            <article class="card-produto" data-nome="Pão de Queijo Cósmico" data-categoria="comidas" data-preco="35.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 18</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Pão de Queijo Cósmico" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Pão de Queijo Cósmico</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>35,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 19 -->
+            <article class="card-produto" data-nome="Morcego Espresso" data-categoria="comidas" data-preco="43.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 19</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Morcego Espresso" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Morcego Espresso</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>43,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+
+            <!-- PRODUTO 20 -->
+            <article class="card-produto" data-nome="Tartaruga Galattica" data-categoria="anomalias" data-preco="56.90">
+                <div class="produto-visual">
+                    <span class="selo-provisorio">NOVO EXPERIMENTO</span>
+                    <div class="imagem-provisoria"><span>IMAGEM 20</span></div>
+                    <button class="favorite-btn" type="button" aria-label="Favoritar Tartaruga Galattica" aria-pressed="false">
+                        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+                    </button>
+                </div>
+                <div class="produto-info">
+                    <h3>Tartaruga Galattica</h3>
+                    <div class="produto-rodape">
+                        <p>R$ <strong>56,90</strong></p>
+                        <button class="botao-adicionar" type="button">Adicionar</button>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+
+        <p class="catalogo-vazio" id="mensagem-vazia" hidden>
+            Nenhum Brainrot encontrado. Tente outra pesquisa.
+        </p>
+
+    </main>
+
+
+    <!-- RODAPÉ ORIGINAL -->
+    <footer class="rodape" id="contato">
+
+        <div class="rodape-faixa">
+
+            <div class="rodape-beneficios">
+                <img
+                    src="../assets/images/faixa-beneficios.png"
+                    alt="Compra segura, entrega rápida e qualidade garantida"
+                >
+            </div>
+
+            <div class="rodape-chamada">
+                <img
+                    src="../assets/images/faça parte do lab.png"
+                    alt="Faça parte do Lab!"
+                    class="chamada-texto"
+                >
+
+                <img
+                    src="../assets/images/mascote-rodape.png"
+                    alt="Mascote do Brainrot Lab"
+                    class="chamada-mascote"
+                >
+            </div>
+
+        </div>
+
+
+        <!-- CONTEÚDO DO RODAPÉ -->
+        <div class="rodape-conteudo">
+
+            <!-- IDENTIDADE -->
+            <div class="rodape-coluna rodape-identidade">
+
+                <a href="../index.html" class="rodape-logo">
+                    BRAINROT <span>LAB!</span>
+                </a>
+
+                <p class="rodape-descricao">
+                    Colecione o absurdo. Colecione Brainrots.
+                </p>
+
+                <div class="rodape-redes">
+                    <a href="#" aria-label="Instagram" title="Instagram">
+                        <img src="https://cdn.simpleicons.org/instagram/FFFFFF" alt="">
+                    </a>
+
+                    <a href="#" aria-label="TikTok" title="TikTok">
+                        <img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="">
+                    </a>
+
+                    <a href="#" aria-label="YouTube" title="YouTube">
+                        <img src="https://cdn.simpleicons.org/youtube/FFFFFF" alt="">
+                    </a>
+
+                    <a href="#" aria-label="X" title="X">
+                        <img src="https://cdn.simpleicons.org/x/FFFFFF" alt="">
+                    </a>
+                </div>
+
+                <div class="rodape-pagamentos" aria-label="Formas de pagamento">
+                    <img src="https://cdn.simpleicons.org/pix/32BCAD" alt="Pix">
+                    <img src="https://cdn.simpleicons.org/visa/FFFFFF" alt="Visa">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
+                </div>
+
+            </div>
+
+            <nav class="rodape-coluna" aria-label="Navegação do rodapé">
+                <h3>NAVEGAÇÃO</h3>
+                <a href="../index.html">Início</a>
+                <a href="catalogo.html">Catálogo completo</a>
+                <a href="../index.html#populares">Mais populares</a>
+                <a href="../index.html#sobre">Sobre nós</a>
+                <a href="#contato">Contato</a>
+            </nav>
+
+
+            <nav class="rodape-coluna" aria-label="Ajuda e suporte">
+                <h3>AJUDA &amp; SUPORTE</h3>
+                <a href="#">Dúvidas frequentes (FAQ)</a>
+                <a href="#">Política de troca e devolução</a>
+                <a href="#">Rastrear pedido</a>
+                <a href="#">Termos de serviço</a>
+                <a href="#">Fale conosco</a>
+            </nav>
+
+
+            <div class="rodape-coluna rodape-newsletter">
+                <h3>ASSINE A NEWSLETTER</h3>
+
+                <p>
+                    Receba novidades e ofertas do laboratório!
+                </p>
+
+                <form class="newsletter-form">
+                    <input
+                        type="email"
+                        placeholder="Seu melhor e-mail..."
+                        aria-label="Seu melhor e-mail"
+                    >
+
+                    <button type="submit">
+                        INSCREVER-SE →
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+
+        <div class="rodape-direitos">
+            <p>© 2026 Brainrot Lab. Todos os direitos reservados.</p>
+        </div>
+
+    </footer>
+
+
+    <script src="../js/app.js"></script>
+    <script src="../js/catalogo.js"></script>
+
+</body>
+</html>
